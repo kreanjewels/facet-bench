@@ -1,1 +1,92 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#22241f"><title>Facet Bench · Diamond & Jewellery Toolkit</title><link rel="stylesheet" href="style.css"><script defer src="catalog.js"></script><script defer src="app.js"></script></head><body><header><div class="bar"><a class="brand" href="#" aria-label="Facet Bench home"><svg viewBox="0 0 44 40"><path d="M2 13 11 3h22l9 10-20 24zM2 13h40M11 3l3 10 8 24 8-24 3-10M14 13l8-10 8 10"/></svg>Facet Bench</a><nav><button data-page="work" class="active">Workbench</button><button data-page="saved">Saved <span id="savedCount">0</span></button><button data-page="reference">Reference</button></nav></div></header><main><section class="hero"><div class="heroText"><div class="eyebrow"><i></i> JEWELLER’S WORKSPACE</div><h1>Diamond &amp; jewellery toolkit</h1><p>Measure stones, plan settings and price your next piece.</p></div><div class="drawing"><img src="diamond.png" alt="Round brilliant diamond facet drawing"></div></section><section id="work"><div class="sectionhead"><div class="eyebrow dark"><i></i> ACTIVE TOOL</div><button id="browse">Browse tools <span>▦</span></button></div><div class="bench"><section class="panel inputs"><div class="paneltitle"><div><div class="category" id="category"></div><h2 id="title"></h2></div><button id="reset" title="Reset inputs" aria-label="Reset inputs">↺</button></div><p id="desc"></p><form id="form"><div id="fields"></div><button class="primary" type="submit">Calculate <span>＝</span></button></form></section><section class="panel result"><div class="eyebrow dark">CALCULATION RESULT</div><div id="result" aria-live="polite"></div><div class="resultActions"><button id="save">☆ &nbsp; Save result</button><button id="copy">▢ &nbsp; Copy</button></div><div id="status" role="status"></div></section></div><section id="library"><div class="libhead"><div><div class="eyebrow dark"><i></i> TOOL DIRECTORY</div><h2>Tool library</h2></div><label class="search">⌕ <input id="query" type="search" placeholder="Search tools…" aria-label="Search tools"></label></div><div id="filters"></div><div class="cards" id="cards"></div></section></section><section id="other" hidden></section></main><footer>Facet Bench <span>Diamond &amp; jewellery workspace</span></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#22241f">
+  <meta name="description" content="Diamond and jewellery calculators for measurements, metal weight, and trade estimates.">
+  <title>Facet Bench · Diamond &amp; Jewellery Toolkit</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#" aria-label="Facet Bench home">
+        <svg viewBox="0 0 44 40" aria-hidden="true"><path d="M2 13 11 3h22l9 10-20 24zM2 13h40M11 3l3 10 8 24 8-24 3-10M14 13l8-10 8 10"/></svg>
+        <span>Facet Bench</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <button data-page="work" class="active">Workbench</button>
+        <button data-page="saved">Saved <span id="savedCount">0</span></button>
+        <button data-page="reference">External tools</button>
+        <button id="themeToggle" class="icon-button" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="heroText">
+        <div class="eyebrow"><i></i> JEWELLER’S WORKSPACE</div>
+        <h1>Diamond &amp; jewellery toolkit</h1>
+        <p>Measure stones, plan settings and price your next piece.</p>
+      </div>
+      <div class="drawing"><img src="assets/faceted-diamond.svg" alt="Illustrated round brilliant diamond with colored facets"></div>
+    </section>
+
+    <section id="work">
+      <div class="sectionhead">
+        <div class="eyebrow dark"><i></i> ACTIVE TOOL</div>
+        <button id="browse">Browse tools <span>▦</span></button>
+      </div>
+      <div class="bench">
+        <section class="panel inputs">
+          <div class="paneltitle">
+            <div><div class="category" id="category"></div><h2 id="title"></h2></div>
+            <button id="reset" title="Reset inputs" aria-label="Reset inputs">↺</button>
+          </div>
+          <p id="desc"></p>
+          <form id="form">
+            <div id="fields"></div>
+            <div class="form-actions">
+              <button class="primary" type="submit">Calculate <span>＝</span></button>
+              <label class="live-control"><input id="liveMode" type="checkbox" checked> Live preview</label>
+            </div>
+          </form>
+          <details class="tool-method">
+            <summary>Method, assumptions &amp; limitations</summary>
+            <p id="method"></p>
+            <p>These are planning estimates, not a substitute for calibrated instruments, professional grading, or advice from your jeweller, refiner, or customs broker.</p>
+          </details>
+        </section>
+        <section class="panel result">
+          <div class="eyebrow dark">CALCULATION RESULT</div>
+          <div id="result" aria-live="polite"></div>
+          <div class="resultActions">
+            <button id="save">☆ &nbsp; Save</button>
+            <button id="copy">▢ &nbsp; Copy</button>
+            <button id="download">⇩ &nbsp; Download CSV</button>
+            <button id="print">⎙ &nbsp; Print</button>
+          </div>
+          <div id="status" role="status"></div>
+        </section>
+      </div>
+
+      <section id="library">
+        <div class="libhead">
+          <div><div class="eyebrow dark"><i></i> TOOL DIRECTORY</div><h2>Tool library</h2></div>
+          <label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Search tools…" aria-label="Search tools"></label>
+        </div>
+        <p id="toolCount" class="library-count" aria-live="polite"></p>
+        <div id="filters"></div>
+        <div class="cards" id="cards"></div>
+      </section>
+    </section>
+    <section id="other" hidden></section>
+  </main>
+
+  <footer><strong>Facet Bench</strong><span>Diamond &amp; jewellery workspace</span></footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 150" fill="none">
+  <defs>
+    <linearGradient id="stone" x1="49" x2="231" y1="30" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FCF8E9"/>
+      <stop offset=".42" stop-color="#B9D7D1"/>
+      <stop offset=".72" stop-color="#E9D69F"/>
+      <stop offset="1" stop-color="#9BBDB7"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#7C806E" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="url(#stone)" stroke-width="2" d="m46 57 19-22h150l19 22-12 17H58L46 57Z"/>
+    <path fill="#DCE9DB" d="m65 35 26 22-20 17-25-17 19-22Z"/>
+    <path fill="#F8EBC4" d="m91 57 49-22 49 22-49 17-49-17Z"/>
+    <path fill="#B4D3CD" d="m189 57 26-22 19 22-25 17-20-17Z"/>
+    <path fill="#A9CBC4" d="m58 74 164 0-15 14-67 42-67-42-15-14Z"/>
+    <path fill="#E6EBCF" d="m73 88 67-14 67 14-67 42-67-42Z"/>
+    <path d="M42 24v101m196-101v101M35 32h14m-14 85h14m182-85h14m-14 85h14"/>
+    <path d="M49 28h182M49 24v8m182-8v8M49 117h182M49 113v8m182-8v8" stroke-dasharray="3 4"/>
+    <path d="M140 47v12m-5-7 5-5 5 5M140 105v12m-5-5 5 5 5-5" stroke="#9A6E22" stroke-width="1.5"/>
+  </g>
+  <g fill="#555A4F" font-family="Arial,sans-serif" font-size="9">
+    <text x="114" y="20">diameter</text>
+    <text x="151" y="108" transform="rotate(-90 151 108)">depth</text>
+    <text x="117" y="145">side profile (schematic)</text>
+  </g>
+</svg>

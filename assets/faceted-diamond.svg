@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" fill="none">
+  <defs>
+    <linearGradient id="crown" x1="136" x2="397" y1="53" y2="188" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8D9"/>
+      <stop offset=".38" stop-color="#D6E8E3"/>
+      <stop offset=".72" stop-color="#A9C6C1"/>
+      <stop offset="1" stop-color="#F8D997"/>
+    </linearGradient>
+    <linearGradient id="pavilion" x1="146" x2="376" y1="154" y2="298" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9E6DF"/>
+      <stop offset=".44" stop-color="#7FADA9"/>
+      <stop offset=".72" stop-color="#F5E9BF"/>
+      <stop offset="1" stop-color="#93BAB3"/>
+    </linearGradient>
+    <linearGradient id="girdle" x1="115" x2="424" y1="133" y2="156" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9D7A6"/>
+      <stop offset=".5" stop-color="#FFF8E0"/>
+      <stop offset="1" stop-color="#9DBFBA"/>
+    </linearGradient>
+    <filter id="shadow" width="1.5" height="1.6" x="-.25" y="-.2" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA slope=".34" type="linear"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)" stroke="#F7F1D9" stroke-linejoin="round" stroke-width="2">
+    <path fill="url(#crown)" d="m93 91 47-43 260 2 48 43-16 60-161 14-162-14-16-62Z"/>
+    <path fill="#F9F4DC" fill-opacity=".72" d="m140 48 50 42-49 61-48-60 47-43Z"/>
+    <path fill="#BBD9D3" fill-opacity=".84" d="m190 90 60-42 50 1-15 60-95-19Z"/>
+    <path fill="#F8E8B9" fill-opacity=".78" d="m300 49 51 41-66 19 15-60Z"/>
+    <path fill="#A4C5C0" fill-opacity=".8" d="m351 90 49-40 48 43-64 61-33-64Z"/>
+    <path fill="#FDF8E5" fill-opacity=".8" d="m190 90 95 19-44 56-100-14 49-61Z"/>
+    <path fill="#D6E7D7" fill-opacity=".8" d="m285 109 66-19 33 64-143 11 44-56Z"/>
+    <path fill="url(#girdle)" d="m109 152 162 14 161-15-26 30-135 15-136-14-26-30Z"/>
+    <path fill="url(#pavilion)" d="m135 182 136 14 135-15-14 27-121 93-123-94-13-25Z"/>
+    <path fill="#E8F0D8" fill-opacity=".78" d="m271 196 63-7-63 112-66-94 66-11Z"/>
+    <path fill="#8CB7B1" fill-opacity=".86" d="m135 182 136 14-66 11-70-25Z"/>
+    <path fill="#F6E7B8" fill-opacity=".76" d="m334 189 72-8-14 27-121 93 63-112Z"/>
+    <path fill="#A1C9C0" fill-opacity=".74" d="m148 207 70 0-13 92-57-92Z"/>
+    <path fill="#F6F0D2" fill-opacity=".8" d="m218 207 53-11 66-7-63 112-56-94Z"/>
+  </g>
+  <path d="M92 91 140 48l260 2 48 43M109 152l162 14 161-15M271 166v135" stroke="#fff9df" stroke-opacity=".84" stroke-width="1.4"/>
+  <path d="m88 120-28 16m391-16 28 16M150 31l-4-20m245 20 6-20" stroke="#E8C878" stroke-linecap="round" stroke-opacity=".8" stroke-width="2"/>
+  <circle cx="65" cy="93" r="3" fill="#F5D988"/>
+  <circle cx="455" cy="68" r="2.5" fill="#D8E9DB"/>
+  <circle cx="421" cy="252" r="3" fill="#F5D988"/>
+</svg>

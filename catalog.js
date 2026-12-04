@@ -1,4 +1,29 @@
 // Metric inputs unless a unit is explicitly named. Each entry also supplies its calculation method.
+const diamondShapeFactors = {
+  'Round brilliant': .00604, Princess: .00825, Oval: .00625, Cushion: .0075,
+  Emerald: .00565, Pear: .00615, Marquise: .00565, Asscher: .00813,
+  Radiant: .0084, Heart: .0062, Trillion: .0057
+};
+
+function estimateDiamondWeight(shape, length, width, depth) {
+  if (!Object.hasOwn(diamondShapeFactors, shape)) throw new Error('Choose a supported diamond shape.');
+  if (![length, width, depth].every(value => Number.isFinite(value) && value > 0)) {
+    throw new Error('Measurements must be greater than zero.');
+  }
+  const diameter = (length + width) / 2;
+  if (shape === 'Round brilliant' && Math.abs(length - width) / diameter > .02) {
+    throw new Error('Round brilliant length and width should be approximately equal.');
+  }
+  const carats = (shape === 'Round brilliant' ? diameter * diameter : length * width)
+    * depth * diamondShapeFactors[shape];
+  return [
+    ['Estimated carat weight', carats, 'ct'],
+    ['Weight in grams', carats * .2, 'g'],
+    ['Depth percentage', depth / (shape === 'Round brilliant' ? diameter : width) * 100, '%'],
+    ['Shape factor', diamondShapeFactors[shape], '']
+  ];
+}
+
 const extraTools = (() => {
   const list = [];
   const add = (category,name,description,fields,method,calc) => list.push({category,name,description,fields,method,calc});
@@ -15,7 +40,6 @@ const extraTools = (() => {
   const pieces = (...values) => check(values.every(Number.isInteger),'Enter whole numbers for piece counts.');
   const pi = Math.PI;
   const density = () => positive('Alloy density (g/cm³)',15.6);
-  const unitRate = () => field('Price per carat (USD)',450);
   diamond('Carat unit converter','Translate diamond weight into points, grams and milligrams.',[field('Weight (ct)',1.25)],'One metric carat equals 100 points or 200 milligrams.',c=>[row('Points',c*100,'pt'),row('Grams',c/5,'g'),row('Milligrams',c*200,'mg')]);
   diamond('Round proportions','Check a round stone’s depth, table and diameter variation.',[positive('Minimum diameter (mm)',6.42),positive('Maximum diameter (mm)',6.48),positive('Total depth (mm)',3.98),positive('Average table width (mm)',3.68)],'Depth and table percentages use the mean girdle diameter. Variation is the diameter range divided by the mean.',(a,b,d,t)=>{check(b>=a,'Maximum diameter must equal or exceed minimum diameter.'); const m=(a+b)/2;check(t<=b,'Table width exceeds the stone diameter.');return [row('Depth',100*d/m,'%'),row('Table',100*t/m,'%'),row('Diameter variation',100*(b-a)/m,'%')];});
   diamond('Length-to-width ratio','Assess the outline of a fancy-cut stone.',[positive('Length (mm)',9),positive('Width (mm)',6.5)],'Divide the longer dimension by the shorter dimension.',(l,w)=>{check(l>=w,'Enter the longer dimension as length.');return [row('Outline ratio',l/w,': 1'),row('Elongation above square',100*(l/w-1),'%')];});
@@ -24,7 +48,7 @@ const extraTools = (() => {
   diamond('Melee parcel average','Derive average stone weight and pieces per carat from a counted parcel.',[positive('Parcel weight (ct)',4.5),count('Stone count',180)],'Divide parcel weight by count. Pieces per carat is the reciprocal average.',(w,n)=>{pieces(n);return [row('Average stone',w/n,'ct'),row('Average points',100*w/n,'pt'),row('Pieces per carat',n/w,'pcs/ct')];});
   diamond('Rough-to-polished yield','Measure recovery across two polished outputs.',[positive('Rough input (ct)',6),field('Main polished output (ct)',2.1),field('Other polished output (ct)',0.58)],'Recovery is total polished weight divided by rough input.',(r,a,b)=>{check(a+b<=r,'Polished output exceeds rough input.');return [row('Polished yield',100*(a+b)/r,'%'),row('Polished total',a+b,'ct'),row('Weight lost',r-a-b,'ct')];});
   diamond('Recut projection','Project retained weight and compare before-and-after values.',[positive('Original weight (ct)',2.25),percent('Expected weight loss (%)',12),field('Original USD/ct',640),field('Expected USD/ct',810),field('Recutting fee (USD)',75)],'Retained weight × new unit price less fee, compared with the original weight × original unit price.',(w,l,p,q,f)=>{const retained=w*(1-l/100);return [row('Projected weight',retained,'ct'),row('Projected gross value',retained*q,'USD'),row('Net value change',retained*q-f-w*p,'USD')];});
-  diamond('Round diameter from carats','Estimate round brilliant diameter at a chosen depth percentage.',[positive('Weight (ct)',1),positive('Depth as % of diameter',61.5)],'Invert the round-brilliant estimate ct ≈ diameter² × depth × 0.00604. Assumes typical girdle and round outline.',(w,d)=>{const size=Math.cbrt(w/(0.00604*d/100));return [row('Estimated diameter',size,'mm'),row('Estimated depth',size*d/100,'mm')];});
+  diamond('Round diameter from carats','Estimate round brilliant diameter at a chosen depth percentage.',[positive('Weight (ct)',1),positive('Depth as % of diameter',61.5)],'For this estimate, depth in millimetres is diameter × depth percentage. Invert ct ≈ diameter² × depth × 0.00604, giving diameter = cube root of carats ÷ (factor × depth fraction). Assumes a typical girdle and round outline.',(w,d)=>{check(d>0,'Depth percentage must be greater than zero.');const size=Math.cbrt(w/(0.00604*d/100));return [row('Estimated diameter',size,'mm'),row('Estimated depth',size*d/100,'mm')]});
   diamond('Size scaling','Estimate weight after scaling a diamond design proportionally.',[positive('Original weight (ct)',1.2),positive('Original width (mm)',6.9),positive('New width (mm)',8)],'For identical shape, proportions and material, mass scales with the cube of the linear scale factor.',(w,a,b)=>[row('Estimated new weight',w*(b/a)**3,'ct'),row('Linear scale',b/a,'×')]);
   jewellery('Total diamond weight','Combine a centre stone with two different accent rows.',[field('Centre weight (ct)',2),field('First accent count',22),field('Each first accent (ct)',0.01),field('Second accent count',12),field('Each second accent (ct)',0.005)],'Multiply each accent count by its individual carat weight and add the centre weight.',(w,n,a,m,b)=>{pieces(n,m);return [row('Total diamond weight',w+n*a+m*b,'ct TW'),row('Accent weight',n*a+m*b,'ct'),row('Diamond count',(w>0?1:0)+n+m,'pcs')];});
   jewellery('Ring blank length','Plan strip length for a plain circular band.',[positive('Inside diameter (mm)',17.3),positive('Band thickness (mm)',1.8),field('Trim allowance (mm)',0.5)],'Neutral-axis circumference ≈ π × (inside diameter + thickness). Add the trim allowance before cutting.',(d,t,a)=>[row('Cut length',pi*(d+t)+a,'mm'),row('Neutral-axis length',pi*(d+t),'mm')]);
